@@ -367,7 +367,7 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
   .hero .script{font-size:clamp(1.7rem,3vw,2.3rem)}
   .hero p.lead{margin-bottom:16px}
   .art{max-width:330px;margin-inline:auto}
-  .tiles{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:none}
+  .tiles{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:none}
   .tile{padding:14px 6px 12px}
   .va{margin-top:24px;padding:18px 26px}
   .va h3{font-size:1.7rem;margin:4px 0 4px}
@@ -536,6 +536,10 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
   .pk-res .thumb{min-height:180px}
 }
 
+/* skills on the Tools page */
+.skills-h{justify-content:center;margin:34px 0 16px}
+@media(min-width:861px){.skills-h{margin:24px 0 12px}}
+
 /* contact details lock (matches Her theme) */
 .lockbox{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;background:var(--blush);border:2px dashed var(--line);border-radius:20px;padding:14px 16px;margin:12px 0 10px}
 .lk-ic{width:42px;height:42px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink);display:grid;place-items:center;font-size:1.1rem;flex:none}
@@ -597,7 +601,7 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
     <nav aria-label="Main">
       <a class="logo" href="#home" aria-label="HER home"><svg class="i"><use href="#bow"></use></svg>Her</a>
       <div class="links">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#positions">Roles</a><a href="#tools">Tools</a><a href="#services">Services</a><a href="#faq">Q&amp;A</a><a href="#connect">Connect</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#positions">Roles</a><a href="#tools">Tools</a><a href="#faq">Q&amp;A</a><a href="#connect">Connect</a>
       </div>
       <button class="theme" id="theme" aria-label="Switch light or dark" type="button"></button>
     </nav>
@@ -635,7 +639,6 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
       <button class="tile" data-go="experience" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#pen"></use></svg>Experience<small>jobs</small></span></button>
       <button class="tile" data-go="positions" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#bow"></use></svg>Roles<small>&amp; awards</small></span></button>
       <button class="tile" data-go="tools" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#pen"></use></svg>Tools<small>my toolbox</small></span></button>
-      <button class="tile" data-go="services" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#spark"></use></svg>What I do<small>services</small></span></button>
       <button class="tile" data-go="faq" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#spark"></use></svg>Q&amp;A<small>good to know</small></span></button>
       <button class="tile" data-go="connect" type="button"><svg class="fl"><use href="#flower"></use></svg><span><svg class="i"><use href="#mail"></use></svg>Connect<small>say hi</small></span></button>
     </div>
@@ -717,13 +720,9 @@ input,textarea,select{background:var(--card);border:1px solid var(--line);border
   <section class="page" id="p-tools" aria-label="Tools">
     <div class="sec-title" style="margin-top:8px"><span class="script" data-e="t-sc">my little toolbox</span><h2 data-e="t-h2">Tools I Use</h2></div>
     <div class="tools" id="tools"></div>
-    <div class="band"><div><h3 data-e="t-band">Need something made with these? Let's talk.</h3></div><a class="btn" href="#connect">Get in touch <svg class="i"><use href="#arrow"></use></svg></a></div>
-  </section>
-
-  <section class="page" id="p-services" aria-label="Services">
-    <div class="sec-title" style="margin-top:8px"><span class="script" data-e="s-sc">how i can help</span><h2 data-e="s-h2">What I Do</h2></div>
+    <h3 class="col-h skills-h"><svg class="i"><use href="#spark"></use></svg><span data-e="s-h2">What I Do</span></h3>
     <div class="acc" id="acc"></div>
-    <div class="band"><div><h3 data-e="s-band">Have a project in mind?</h3></div><a class="btn" href="#connect">Start a project <svg class="i"><use href="#arrow"></use></svg></a></div>
+    <div class="band"><div><h3 data-e="t-band">Need something made with these? Let's talk.</h3></div><a class="btn" href="#connect">Get in touch <svg class="i"><use href="#arrow"></use></svg></a></div>
   </section>
 
   <section class="page" id="p-faq" aria-label="Questions and answers">
@@ -801,10 +800,11 @@ const toastEl = document.createElement("div"); toastEl.className = "toast"; toas
 function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 2400); }
 
 /* ---- routing ---- */
-const ROUTES = ["home","about","work","experience","positions","tools","services","faq","connect"];
+const ROUTES = ["home","about","work","experience","positions","tools","faq","connect"];
 function route(){
   let h = (location.hash || "#home").slice(1);
   if(h === "contact") h = "connect";
+  if(h === "services") h = "tools";
   if(!ROUTES.includes(h)) h = "home";
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + h));
   $$(".links a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
@@ -1595,7 +1595,7 @@ function renderReel(){
       ${R.tracks.length > 1 ? `<div class="vr-tracks">${R.tracks.map((x, i) => `<button class="chip ${i === vrIdx ? "on" : ""}" type="button" data-vr="${i}">${esc(x.title)}</button>`).join("")}</div>` : ""}</div>
     <div class="vr-wave" id="vr-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(t.dur || 0)}" aria-valuenow="0">${pk.map(p => `<i style="height:${Math.round(p * 100)}%"></i>`).join("")}</div>
     <div class="vr-time"><span id="vr-cur">0:00</span><span id="vr-dur">${fmtT(t.dur)}</span></div>
-    <audio id="vr-a" class="vr-native" preload="metadata" src="${esc(t.url)}"></audio>`;
+    <video id="vr-a" class="vr-native" preload="metadata" playsinline webkit-playsinline src="${esc(t.url)}"></video>`;
   vrAudio = $("#vr-a", box);
   const fallback = asked => { if(vrAudio.controls) return; vrAudio.controls = true; vrAudio.classList.add("show"); if(asked === true) toast("Use the player below to listen"); };
   const btn = $("#vr-btn", box), wave = $("#vr-wave", box), bars = $$("i", wave);
