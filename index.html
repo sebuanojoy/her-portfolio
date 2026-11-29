@@ -1595,7 +1595,7 @@ function renderReel(){
       ${R.tracks.length > 1 ? `<div class="vr-tracks">${R.tracks.map((x, i) => `<button class="chip ${i === vrIdx ? "on" : ""}" type="button" data-vr="${i}">${esc(x.title)}</button>`).join("")}</div>` : ""}</div>
     <div class="vr-wave" id="vr-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${Math.round(t.dur || 0)}" aria-valuenow="0">${pk.map(p => `<i style="height:${Math.round(p * 100)}%"></i>`).join("")}</div>
     <div class="vr-time"><span id="vr-cur">0:00</span><span id="vr-dur">${fmtT(t.dur)}</span></div>
-    <video id="vr-a" class="vr-native" preload="metadata" playsinline webkit-playsinline src="${esc(t.url)}"></video>`;
+    <audio id="vr-a" class="vr-native" preload="metadata" src="${esc(t.url)}"></audio>`;
   vrAudio = $("#vr-a", box);
   const fallback = asked => { if(vrAudio.controls) return; vrAudio.controls = true; vrAudio.classList.add("show"); if(asked === true) toast("Use the player below to listen"); };
   const btn = $("#vr-btn", box), wave = $("#vr-wave", box), bars = $$("i", wave);
