@@ -908,9 +908,26 @@ const encV = v => (v && String(v)[0] !== "~") ? "~" + btoa(unescape(encodeURICom
 const decV = v => { if(typeof v !== "string" || v[0] !== "~") return v; try { return decodeURIComponent(escape(atob(v.slice(1).split("").reverse().join("")))); } catch(e){ return ""; } };
 function decS(o){ ENC_KEYS.forEach(k => { if(k in o) o[k] = decV(o[k]); }); return o; }
 function encS(o){ const c = Object.assign({}, o); ENC_KEYS.forEach(k => { if(c[k]) c[k] = encV(c[k]); }); return c; }
+function localAssetUrl(url, type){
+  const m = typeof url === "string" && url.match(/^\/_blob\/([0-9a-f]{32})$/i);
+  if(!m) return url;
+  const ext = {video:"mp4",audio:"mp3",pdf:"pdf",image:"jpg"}[type];
+  if(!ext) return url;
+  if(type === "audio" && m[1].startsWith("6dd44c17")) return "assets/joy-introduction.mp3";
+  return `assets/${m[1].slice(0,8)}.${ext}`;
+}
+function fixMediaUrls(o){
+  (o.works || []).forEach(w => {
+    if(w.media) w.media.url = localAssetUrl(w.media.url, w.media.type);
+    if(w.thumb) w.thumb = localAssetUrl(w.thumb, "image");
+  });
+  [...(o.graphics || []), ...(o.campaigns || [])].forEach(x => { x.url = localAssetUrl(x.url, "image"); });
+  (o.reel && o.reel.tracks || []).forEach(t => { t.url = localAssetUrl(t.url, "audio"); });
+  return o;
+}
 const T0 = Date.now();
 let revealed = false; try { revealed = sessionStorage.getItem("jc-ok") === "1"; } catch(e){}
-let S = decS(JSON.parse(ORIGINAL));
+let S = fixMediaUrls(decS(JSON.parse(ORIGINAL)));
 let editing = false, art = null, canEdit = false, kind = "all";
 const KIND = {video:{icon:"cam", c:["#b23a50","#8f2236"]}, audio:{icon:"mic", c:["#d98a7a","#b5586a"]}, writing:{icon:"pen", c:["#e9a6a0","#c9566a"]}};
 const kd = k => KIND[k] || KIND.video;
